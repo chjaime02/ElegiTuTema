@@ -313,7 +313,6 @@
 
     <div class="cuenta" aria-live="polite">
       <div class="num" id="cuantos"></div>
-      <small id="cuantosSub"></small>
     </div>
 
     <div class="lista" id="lista" aria-label="Temas que ya eligieron los invitados" role="region" tabindex="0"><ol id="temas"></ol></div>
@@ -585,9 +584,8 @@ const API = 'https://script.google.com/macros/s/AKfycbxWTrAlmvvxN0yX8Ueg8j3I1GKg
   function pintarLista() {
     const caja = $('lista'), ol = $('temas');
     const n = todos.length;
-    $('cuantos').innerHTML = n ? 'Ya van <b>' + n + '</b> ' + (n === 1 ? 'tema elegido' : 'temas elegidos') : 'Todavía no hay temas';
-    $('cuantosSub').textContent = n ? '¿Cuál va a ser el tuyo?' : '¡Sé el primero en elegir!';
-    if (mio.tema && listo.hidden === false) $('cuantosSub').textContent = '¡Y el tuyo está entre ellos!';
+    const yaEligio = todos.some(t => t.mio) || !!mio.tema;
+    $('cuantos').textContent = yaEligio ? 'Ya agregamos tu tema' : 'Estamos esperando tu tema';
 
     const item = t => {
       const li = document.createElement('li'); if (t.mio) li.className = 'mio';
