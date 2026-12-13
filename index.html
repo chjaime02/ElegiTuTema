@@ -565,7 +565,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxWTrAlmvvxN0yX8Ueg8j3I1GKg
   });
 
   function mostrarListo() {
-    $('gracias').textContent = '¡Gracias, ' + mio.nombre.split(' ')[0] + '!';
+    $('gracias').textContent = '¡Gracias, ' + mio.nombre + '!';
     tarjeta($('miTema'), mio.tema, false);
     ficha.hidden = true; listo.hidden = false;
   }
