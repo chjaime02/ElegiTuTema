@@ -92,3 +92,11 @@ function clave_(titulo, artista) {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/**
+ * Ejecutar una vez desde el editor (botón "Ejecutar") para autorizar el script
+ * y crear la hoja "Temas" con sus columnas.
+ */
+function preparar() {
+  hoja_();
+}
