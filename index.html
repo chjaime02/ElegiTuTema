@@ -78,7 +78,7 @@
   h1 .nota { font-size: 0.6em; color: var(--terracota); vertical-align: 0.25em; margin: 0 0.25em; }
   .cabeza p {
     margin: 1cqw 0 0;
-    font-style: italic; font-size: 4.57cqw; line-height: 1.2;
+    font-style: italic; font-size: 4.57cqw; line-height: 1.12;
     color: var(--ink-soft);
     text-wrap: balance;
   }
@@ -88,25 +88,14 @@
   .ficha {
     position: absolute; z-index: 3;
     left: calc(112 / 683 * 100%); width: calc(459 / 683 * 100%);
-    top: calc(204 / 1024 * 100%); height: calc(326 / 1024 * 100%);
+    /* En celulares el lienzo se estira a lo alto y sobra lugar; en pantallas anchas tiene la
+       proporción real y hay que dejarle lugar a las tres líneas de la frase. */
+    top: max(calc(204 / 1024 * 100%), 34.8cqw); bottom: calc(100% - 530 / 1024 * 100%);
     padding: 2.6cqw 4.2cqw;
     display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw;
-    background: rgba(251,244,234,0.6);
-    border: 0.2cqw solid var(--line);
-    outline: 0.15cqw solid var(--line); outline-offset: -1.1cqw;
-    border-radius: 0.6cqw;
-    box-shadow: 0 0.4cqw 1.6cqw rgba(90,60,30,0.12);
+    /* Sin recuadro ni fondo propio: se ve el mismo papel de la ilustración */
+    background: transparent;
   }
-  /* Adornos de las esquinas */
-  .ficha::before, .ficha::after {
-    content: ""; position: absolute; left: 50%;
-    width: 1.8cqw; height: 1.8cqw;
-    background: var(--terracota);
-    border: 0.6cqw solid #f6ecdf; outline: 0.2cqw solid var(--line);
-    transform: translateX(-50%) rotate(45deg);
-  }
-  .ficha::before { top: -1.6cqw; }
-  .ficha::after { bottom: -1.6cqw; }
 
   .campo { position: relative; display: flex; flex-direction: column; gap: 0.6cqw; }
   .campo label, .rotulo {
