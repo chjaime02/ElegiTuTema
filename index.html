@@ -64,8 +64,8 @@
   .cabeza {
     position: absolute; z-index: 1;
     left: calc(110 / 683 * 100%); width: calc(463 / 683 * 100%);
-    top: calc(58 / 1024 * 100%); height: calc(100 / 1024 * 100%);
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    top: calc(64 / 1024 * 100%); height: calc(100 / 1024 * 100%);
+    display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
     text-align: center;
   }
   h1 {
@@ -77,17 +77,18 @@
   }
   h1 .nota { font-size: 0.6em; color: var(--terracota); vertical-align: 0.25em; margin: 0 0.25em; }
   .cabeza p {
-    margin: 1.4cqw 0 0;
-    font-style: italic; font-size: 3.97cqw; line-height: 1.2;
+    margin: 1cqw 0 0;
+    font-style: italic; font-size: 4.76cqw; line-height: 1.2;
     color: var(--ink-soft);
     text-wrap: balance;
   }
+  .cabeza p .q { font-style: normal; }
 
   /* ---------- Ficha para elegir el tema (donde estaba el reloj) ---------- */
   .ficha {
     position: absolute; z-index: 3;
     left: calc(112 / 683 * 100%); width: calc(459 / 683 * 100%);
-    top: calc(180 / 1024 * 100%); height: calc(350 / 1024 * 100%);
+    top: calc(204 / 1024 * 100%); height: calc(326 / 1024 * 100%);
     padding: 2.6cqw 4.2cqw;
     display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw;
     background: rgba(251,244,234,0.6);
@@ -276,7 +277,7 @@
 
     <header class="cabeza">
       <h1><span class="nota" aria-hidden="true">♪</span>Elegí tu tema<span class="nota" aria-hidden="true">♪</span></h1>
-      <p>Queremos que elijas un tema que te identifique, para que suene en nuestra noche.</p>
+      <p><span class="q">Q</span>ueremos que elijas un tema que te identifique, para que suene en nuestra noche.</p>
     </header>
 
     <!-- Paso 1: elegir -->
