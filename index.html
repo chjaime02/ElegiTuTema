@@ -206,6 +206,7 @@
     margin: 0; text-align: center;
     font-style: italic; font-size: 3cqw; line-height: 1.15; color: var(--terracota);
   }
+  .mensaje.repetido { font-size: 3.9cqw; color: #c0151b; }
 
   /* Estado "listo" */
   .listo { display: flex; flex-direction: column; gap: 2.4cqw; text-align: center; }
@@ -516,39 +517,44 @@ const API = 'https://script.google.com/macros/s/AKfycbxWTrAlmvvxN0yX8Ueg8j3I1GKg
     elegido = t;
     tarjeta($('elegido'), t, true);
     campoBuscar.hidden = true; campoElegido.hidden = false;
-    mensaje.textContent = repetido(t) ? '¡Ese ya lo eligió ' + repetido(t).nombre + '! Probá con otro.' : '';
+    avisar(repetido(t) ? '¡Ese ya lo eligió ' + repetido(t).nombre + '! Probá con otro.' : '', !!repetido(t));
     enviar.focus({ preventScroll: true });
   }
 
   const repetido = t => todos.find(o => !o.mio && clave(o) === clave(t));
 
+  // El aviso de tema repetido va más grande y en rojo
+  function avisar(texto, esRepetido = false) {
+    mensaje.textContent = texto;
+    mensaje.classList.toggle('repetido', esRepetido);
+  }
+
   /* ---------- Enviar ---------- */
   ficha.addEventListener('submit', async e => {
     e.preventDefault();
     const nom = nombre.value.trim();
-    if (!nom) { mensaje.textContent = 'Contanos tu nombre, así los novios saben quién lo eligió.'; nombre.focus(); return; }
-    if (!elegido) { mensaje.textContent = 'Falta elegir el tema.'; q.focus(); return; }
+    if (!nom) { avisar('Contanos tu nombre, así los novios saben quién lo eligió.'); nombre.focus(); return; }
+    if (!elegido) { avisar('Falta elegir el tema.'); q.focus(); return; }
     const r0 = repetido(elegido);
-    if (r0) { mensaje.textContent = '¡Ese ya lo eligió ' + r0.nombre + '! Probá con otro.'; return; }
+    if (r0) { avisar('¡Ese ya lo eligió ' + r0.nombre + '! Probá con otro.', true); return; }
 
-    enviar.disabled = true; mensaje.textContent = 'Guardando…';
+    enviar.disabled = true; avisar('Guardando…');
     const datos = { accion: 'elegir', id: mio.id, nombre: nom, ...elegido };
     try {
       const r = await guardar(datos);
       if (!r.ok) {
-        mensaje.textContent = r.error === 'repetido'
-          ? '¡Ese ya lo eligió ' + r.por + '! Probá con otro.'
-          : 'No se pudo guardar. Probá de nuevo en un ratito.';
+        if (r.error === 'repetido') avisar('¡Ese ya lo eligió ' + r.por + '! Probá con otro.', true);
+        else avisar('No se pudo guardar. Probá de nuevo en un ratito.');
         await refrescar();
         return;
       }
       mio.nombre = nom; mio.tema = elegido; guardarMio();
-      mensaje.textContent = '';
+      avisar('');
       parar();
       mostrarListo();
       await refrescar();
     } catch {
-      mensaje.textContent = 'No hay conexión. Probá de nuevo en un ratito.';
+      avisar('No hay conexión. Probá de nuevo en un ratito.');
     } finally {
       enviar.disabled = false;
     }
