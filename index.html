@@ -613,6 +613,16 @@ const API = 'https://script.google.com/macros/s/AKfycbxWTrAlmvvxN0yX8Ueg8j3I1GKg
 
   async function refrescar() {
     try { todos = await listar(); } catch { return; }
+    // Si su tema ya no está en la planilla (por ejemplo, lo borraron), el celular lo olvida
+    // y vuelve a mostrar el formulario para elegir.
+    if (mio.tema && !todos.some(t => t.mio)) {
+      delete mio.tema; guardarMio();
+      if (!listo.hidden) {
+        parar();
+        listo.hidden = true; ficha.hidden = false;
+        elegido = null; campoElegido.hidden = true; campoBuscar.hidden = false; q.value = '';
+      }
+    }
     pintarLista();
   }
 
